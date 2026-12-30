@@ -532,3 +532,27 @@ html[dir='ltr'] .i-fwd { transform: scaleX(-1); }
 .pager { display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding: 14px 18px; border-top: 1px solid var(--line, #e8e3dc); flex-wrap: wrap; }
 .pager-count { font-size: 13px; color: var(--muted, #6b6660); font-variant-numeric: tabular-nums; padding-inline: 4px; }
 .btn.is-disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
+
+/* layout-fix: stacked tables fit their card and collapse at tablet width */
+@media (max-width: 900px) {
+  .table-wrap { overflow: visible; }
+  .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+  .table thead { display: none; }
+  .table tr { border: 1px solid var(--line); border-radius: 13px; margin: 10px 12px; padding: 6px 4px; background: #fff; }
+  .table td { border: 0; padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: end; }
+  .table td::before { content: attr(data-label); font-size: 12px; font-weight: 700; color: var(--muted); text-align: start; }
+  .table td.cell-hide { display: none; }
+  .table tr { width: auto; }
+  .table tr { width: auto; }
+}
+
+/* layout-fix: desktop tables fit their card instead of scrolling inside it */
+@media (min-width: 901px) {
+  .table-wrap table, .table-wrap table.data, .table-wrap table.table, .table-wrap .data { min-width: 0; width: 100%; }
+  .table-wrap table th, .table-wrap table td,
+  .table-wrap table.data th, .table-wrap table.data td,
+  .table-wrap table.table th, .table-wrap table.table td { white-space: normal; }
+  .table-wrap th.money, .table-wrap td.money, .table-wrap .money, .table-wrap .nowrap,
+  .table-wrap table.data th.money, .table-wrap table.data td.money { white-space: nowrap; }
+  .table-wrap .cell-strong, .table-wrap table.data .cell-strong { min-width: 0; }
+}
